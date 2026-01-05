@@ -1,0 +1,517 @@
+:root {
+    --brand: #ff7a08;
+    --brand-2: #ff9e4a;
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --ok: #10b981;
+    --warn: #f59e0b;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.wrap {
+    width: min(980px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Espaço entre os cards */
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: .3px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: radial-gradient(120% 120% at 20% 20%, var(--brand) 0%, var(--brand-2) 60%, #ffd4b0 100%);
+    box-shadow: 0 6px 18px rgba(255, 122, 8, .25), inset 0 0 12px rgba(255, 255, 255, .35);
+}
+
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, .08);
+    padding: 20px;
+    border: 1px solid #eef0f4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+
+.field {
+    grid-column: span 12;
+}
+
+@media (min-width: 720px) {
+    .field--half {
+        grid-column: span 6;
+    }
+
+    .field--third {
+        grid-column: span 4;
+    }
+}
+
+label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+.input {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 14px 14px;
+    font-size: 1rem;
+    outline: none;
+    transition: .15s border-color ease;
+}
+
+.input:focus {
+    border-color: var(--brand)
+}
+
+.hint {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: 6px
+}
+
+.section-title {
+    margin: 18px 0 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.kpis {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(12, 1fr);
+    margin-top: 8px;
+}
+
+.kpi {
+    grid-column: span 12;
+    background: linear-gradient(180deg, #fff, #fffdfb);
+    border: 1px solid #f1f2f6;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+@media (min-width: 720px) {
+    .kpi {
+        grid-column: span 4;
+    }
+}
+
+.kpi .name {
+    font-size: .9rem;
+    color: var(--muted);
+    margin-bottom: 6px
+}
+
+.kpi .value {
+    font-size: 1.25rem;
+    font-weight: 700
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid #ffe3cc;
+    color: #a34d00
+}
+
+.footer-note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: .85rem
+}
+
+.btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px
+}
+
+.btn {
+    border: 1px solid #e9ecf2;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.btn--brand {
+    background: var(--brand);
+    color: #fff;
+    border-color: transparent
+}
+
+/* Estilos para a nova tabela */
+.table-container {
+    overflow-x: auto;
+    /* Garante que a tabela seja responsiva em telas pequenas */
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 800px;
+    /* Garante espaço para todas as colunas */
+}
+
+.results-table th,
+.results-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eef0f4;
+}
+
+.results-table thead th {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+    position: sticky;
+    /* Sticky headers for better scrolling experience */
+    top: 0;
+    z-index: 1;
+}
+
+.results-table tbody tr:hover {
+    background-color: #fcfcfd;
+}
+
+/* Estilos específicos para a linha de cabeçalho com colunas agrupadas */
+.results-table thead tr:first-child th {
+    text-align: center;
+}
+
+.results-table thead tr:nth-child(2) th:nth-child(1),
+.results-table thead tr:nth-child(2) th:nth-child(2),
+.results-table thead tr:nth-child(2) th:nth-child(3),
+.results-table thead tr:nth-child(2) th:nth-child(4) {
+    border-right: 1px solid #eef0f4;
+    /* Separador para as colunas de "Dados" */
+}
+
+/* Linha selecionada */
+.results-table tr.selected {
+    background-color: rgba(255, 122, 8, 0.15); /* Laranja suave */
+    border-left: 4px solid var(--brand);
+    transition: background-color 0.2s ease, border-left 0.2s ease;
+}
+
+/* === CARD LATERAL (Calculadora Financeira) === */
+.open-card-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.open-card-btn:hover {
+    background: var(--brand-2);
+    transform: scale(1.05);
+}
+
+/* Card lateral retrátil */
+.side-card {
+    position: fixed;
+    top: 0;
+    right: -460px; /* Inicialmente escondido */
+    width: 420px;
+    height: 100vh;
+    background: var(--card);
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+    border-left: 2px solid var(--brand);
+    padding: 20px;
+    transition: right 0.4s ease;
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.side-card.active {
+    right: 0;
+}
+
+.side-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+}
+
+.side-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--brand);
+    text-align: center;
+}
+
+/* Abertura automática apenas com CSS */
+#openCalcCard:focus + #calcCard,
+#calcCard:hover,
+#calcCard:focus-within {
+    right: 0;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .side-card {
+        width: 90%;
+    }
+}
+
+/* === BOTÃO FLUTUANTE DO GERADOR DE SIMULAÇÃO === */
+.open-simulacao-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 90px; /* Para não colidir com o botão do cálculo */
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.open-simulacao-btn:hover {
+    background: var(--brand-2);
+    transform: scale(1.05);
+}
+
+/* === MENU LATERAL PARA O GERADOR DE SIMULAÇÃO === */
+.simulacao-side-card {
+    position: fixed;
+    top: 0;
+    right: -540px; /* escondido */
+    width: 520px;
+    height: 100vh;
+    background: var(--card);
+    box-shadow: -4px 0 25px rgba(0,0,0,0.12);
+    border-left: 4px solid var(--brand);
+    padding: 28px 26px;
+    transition: right 0.45s ease;
+    z-index: 1000;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Quando aberto */
+.simulacao-side-card.active {
+    right: 0;
+}
+
+.simulacao-side-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Título */
+.simulacao-side-content h2 {
+    text-align: center;
+    color: var(--brand);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 0;
+    padding-bottom: 6px;
+}
+
+/* Melhor aparência dos cards internos */
+.simulacao-side-card .card {
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #eef0f4;
+    box-shadow: 0 10px 30px rgba(17,24,39,.05);
+}
+
+/* Ajuste nos campos para ficarem proporcionais */
+.simulacao-side-card .grid {
+    margin-bottom: 18px;
+}
+
+.simulacao-side-card .field {
+    margin-bottom: 6px;
+}
+
+/* Botões alinhados */
+.simulacao-side-card .btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px 10px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Botão flutuante */
+.open-simulacao-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 90px;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 58px;
+    height: 58px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.17);
+    cursor: pointer;
+    transition: 0.28s ease;
+    z-index: 999;
+}
+
+.open-simulacao-btn:hover {
+    background: var(--brand-2);
+    transform: scale(1.09);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .simulacao-side-card {
+        width: 94%;
+        right: -94%;
+        padding: 22px 18px;
+    }
+
+    .open-simulacao-btn {
+        right: 20px;
+        bottom: 20px;
+        width: 54px;
+        height: 54px;
+    }
+}
+
+
+.grid-Seleção{
+    display: flex;
+    flex-direction: column;
+}
+
+/* === BOTÃO FLUTUANTE DO NOVO AUMENTO === */
+.open-aumento-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 160px; 
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.open-aumento-btn:hover {
+    background: var(--brand-2);
+    transform: scale(1.05);
+}
+
+/* === MENU LATERAL DO NOVO AUMENTO === */
+.aumento-side-card {
+    position: fixed;
+    top: 0;
+    right: -460px;
+    width: 420px;
+    height: 100vh;
+    background: var(--card);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--brand);
+    padding: 26px;
+    transition: right 0.45s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.aumento-side-card.active {
+    right: 0;
+}
+
+.aumento-side-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.aumento-side-content h2 {
+    text-align: center;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 1.4rem;
+}
